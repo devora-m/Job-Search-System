@@ -8,7 +8,7 @@ A full-stack job board application for **junior hi-tech job seekers** — helpin
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Angular 17+ (Standalone Components) |
+| Frontend | Angular 19 |
 | Backend | ASP.NET Core 8.0 REST API |
 | Database | SQL Server + Entity Framework Core |
 | Styling | CSS Variables + Responsive Design |
