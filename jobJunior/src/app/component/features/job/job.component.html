@@ -1,0 +1,31 @@
+<div class="job-card">
+  <div class="job-static">
+    <div class="job-header">
+      <h2 class="job-title">{{ jobData.title }}</h2>
+      <div class="job-header-left">
+        <span class="job-date">הועלה: {{ jobData.uploadDate | date:'dd/MM/yyyy' }}</span>
+        <button class="apply-btn" (click)="applyForJob()">&#9993; שלח קורות חיים</button>
+      </div>
+    </div>
+
+    <h4 class="job-company">{{ jobData.employer?.name ?? jobData.employer }}</h4>
+
+    <p class="job-description">
+      {{ jobData.description }}
+    </p>
+
+    <button class="toggle-btn" (click)="toggleDetails()">
+      {{ showDetails ? 'הסתר פרטים נוספים' : 'הצג פרטים נוספים' }}
+    </button>
+  </div>
+
+  <div class="job-details" *ngIf="showDetails">
+    <h5>תיאור מורחב:</h5>
+    <p>
+      {{ jobData.additionalDescription || 'אין תיאור מורחב זמין עבור משרה זו.' }}
+    </p>
+    <button class="toggle-btn" (click)="toggleDetails()">סגור</button>
+  </div>
+
+</div>
+

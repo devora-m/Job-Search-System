@@ -1,0 +1,70 @@
+<section class="filters-bar">
+
+  <div class="filter-segment">
+    <details class="segment-details">
+      <summary class="segment-summary">
+        <span class="segment-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 L21 8 L21 16 L12 21 L3 16 L3 8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+            <circle cx="12" cy="12" r="2.4" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="segment-text">
+          <span class="segment-label">תחום</span>
+          <span class="segment-value">{{ selectedCategoryNames.length ? selectedCategoryNames.join('ו ') : 'בחר תחום' }}</span>
+        </span>
+        <button type="button" class="segment-clear" aria-label="נקה בחירת תחום" (click)="clearDomains()">&#10005;</button>
+      </summary>
+      <div class="selected-tags" *ngIf="selectedCategoryNames.length">
+        <span class="tag" *ngFor="let name of selectedCategoryNames">{{ name }}</span>
+      </div>
+      <div class="segment-panel">
+        <div class="status-message" *ngIf="isLoadingCategories">טוען קטגוריות...</div>
+        <div class="status-message error" *ngIf="categoriesLoadError">שגיאה בטעינת קטגוריות. בדוק את השרת.</div>
+        <div class="status-message" *ngIf="hasNoCategories && !categoriesLoadError">לא נמצאו קטגוריות במסד הנתונים.</div>
+        <label class="filter-option" *ngFor="let category of filteredCategories">
+          <input type="checkbox" [checked]="selectedCategoryIds.includes(category.id)" (change)="toggleDomain(category.id)" />
+          <span>{{ category.categoryName }}</span>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <div class="filter-segment">
+    <details class="segment-details">
+      <summary class="segment-summary">
+        <span class="segment-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+            <path d="M8 8 V6 a2 2 0 0 1 2 -2 h4 a2 2 0 0 1 2 2 v2" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+            <line x1="3" y1="13" x2="21" y2="13" stroke="currentColor" stroke-width="1.6"></line>
+          </svg>
+        </span>
+        <span class="segment-text">
+          <span class="segment-label">תפקיד</span>
+          <span class="segment-value">{{ selectedSubCategoryNames.length ? selectedSubCategoryNames.join('ו ') : 'בחר תפקיד' }}</span>
+        </span>
+        <button type="button" class="segment-clear" aria-label="נקה בחירת תפקיד" (click)="clearRoles()">&#10005;</button>
+      </summary>
+      <div class="selected-tags" *ngIf="selectedSubCategoryNames.length">
+        <span class="tag" *ngFor="let name of selectedSubCategoryNames">{{ name }}</span>
+      </div>
+      <div class="segment-panel">
+        <label class="filter-option" *ngFor="let subCategory of filteredSubCategories">
+          <input type="checkbox" [checked]="selectedSubCategoryIds.includes(subCategory.id)" (change)="toggleSubCategory(subCategory.id)" />
+          <span>{{ subCategory.subCategoryName }}</span>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <button type="button" class="search-btn" aria-label="חיפוש" (click)="SearchClick()">
+    <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+    </svg>
+    <span>חיפוש</span>
+  </button>
+
+</section>
+

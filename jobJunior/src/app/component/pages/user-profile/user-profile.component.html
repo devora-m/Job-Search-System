@@ -1,0 +1,92 @@
+
+<div class="logo-watermark"></div>
+<h1>{{ this.sessionService.loginUser ? 'Update Profile' : 'Register' }}</h1>
+<form [formGroup]="userProfile" (ngSubmit)="onSubmit()">
+  <label for="name">Name:</label>
+  <input type="text" id="name" formControlName="name">
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" formControlName="email"> 
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" formControlName="password">
+
+  <div class="category-field">
+    <button type="button" class="category-toggle" (click)="domainOpen = !domainOpen">
+      <span>תחום מועדף</span>
+      <svg class="toggle-arrow" [class.open]="domainOpen" viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="category-dropdown" *ngIf="domainOpen">
+      <div class="category-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="חפש תחום..." [(ngModel)]="domainSearch" [ngModelOptions]="{standalone: true}" />
+      </div>
+      <div class="category-list">
+        <label class="category-item" *ngFor="let category of filteredCategories">
+          <span>{{ category.categoryName }}</span>
+          <input type="checkbox" [checked]="selectedCategoryIds.includes(category.id)" (change)="toggleDomain(category.id)" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-field">
+    <button type="button" class="category-toggle" (click)="roleOpen = !roleOpen">
+      <span>תת-קטגוריה מועדפת</span>
+      <svg class="toggle-arrow" [class.open]="roleOpen" viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="category-dropdown" *ngIf="roleOpen">
+      <div class="category-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="חפש תפקיד..." [(ngModel)]="roleSearch" [ngModelOptions]="{standalone: true}" />
+      </div>
+      <div class="category-list">
+        <label class="category-item" *ngFor="let subCategory of filteredSubCategories">
+          <span>{{ subCategory.subCategoryName }}</span>
+          <input type="checkbox" [checked]="selectedSubCategoryIds.includes(subCategory.id)" (change)="toggleSubCategory(subCategory.id)" />
+        </label>
+      </div>
+      <div *ngIf="!availableSubCategories.length" class="category-empty">
+        בחר תחום כדי לראות תתי-קטגוריות
+      </div>
+    </div>
+  </div>
+
+  <div class="cv-field">
+    <span class="category-label">קורות חיים</span>
+    <label class="cv-upload-area" [class.has-file]="cvFile">
+      <input type="file" accept=".pdf,.docx" (change)="onCvSelected($event)" hidden />
+      <ng-container *ngIf="!cvFile">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V8m0 0l-3 3m3-3l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="cv-upload-text">לחץ לבחירת קובץ</span>
+        <span class="cv-upload-hint">PDF או DOCX בלבד</span>
+      </ng-container>
+      <ng-container *ngIf="cvFile">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="cv-file-icon">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="cv-file-name">{{ cvFile.name }}</span>
+        <button type="button" class="cv-remove" (click)="removeCv($event)" aria-label="הסר קובץ">&#10005;</button>
+      </ng-container>
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="userProfile.invalid">
+    {{ this.sessionService.loginUser ? 'Update Profile' : 'Register' }}
+  </button>
+</form>
+

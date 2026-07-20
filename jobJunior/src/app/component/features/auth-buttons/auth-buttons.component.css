@@ -1,0 +1,66 @@
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: rtl;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* התחבר — מתאר (outline) */
+.btn-login {
+  background-color: transparent;
+  color: var(--primary-light);
+  border: 1.5px solid var(--primary-light);
+}
+
+.btn-login:hover {
+  background-color: rgba(79, 195, 247, 0.15);
+}
+
+/* הרשמות — מלא */
+.btn-register {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  box-shadow: 0 3px 10px rgba(79, 195, 247, 0.35);
+}
+
+.btn-register:hover {
+  background-color: #74cff5;
+  box-shadow: 0 4px 14px rgba(79, 195, 247, 0.45);
+}
+
+/* התנתק — outline בצבע ראשי */
+.btn-logout {
+  background-color: transparent;
+  color: var(--primary-light);
+  border: 1.5px solid var(--primary-light);
+  opacity: 0.75;
+}
+
+.btn-logout:hover {
+  background-color: rgba(79, 195, 247, 0.15);
+  opacity: 1;
+}

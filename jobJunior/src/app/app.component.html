@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/jobs-board" class="logo-link">
+      <img src="logo.png" alt="Job Junior" class="logo" />
+    </a>
+    <app-auth-buttons></app-auth-buttons>
+    <app-user-connected *ngIf="this.sessionService.loginUser"></app-user-connected>
+  </div>
+</header>
+
+<main class="site-main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer">
+  <span>Job Junior &copy; 2026 &mdash; Your First Step in Tech</span>
+</footer>

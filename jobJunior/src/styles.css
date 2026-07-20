@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --primary-dark:  #1d3a5c;
+  --primary:       #2b7fc2;
+  --primary-light: #4fc3f7;
+  --primary-bg:    #eef5fb;
+  --surface:       #ffffff;
+  --text-primary:  #1d3a5c;
+  --text-secondary:#5a7290;
+  --border:        #cddaed;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  direction: rtl;
+}

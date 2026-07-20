@@ -1,0 +1,6 @@
+@jobJuniorServer_HostAddress = http://localhost:5277
+
+GET {{jobJuniorServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,312 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.logo-watermark {
+  position: fixed;
+  inset: 0;
+  background: url('/logo.png') center center / 420px auto no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: #333;
+  position: relative;
+  z-index: 1;
+}
+
+form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  direction: rtl;
+}
+
+label:not(.category-option) {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #555;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'] {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  direction: ltr;
+  text-align: right;
+}
+
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='password']:focus {
+  border-color: #4a90e2;
+}
+
+.ng-invalid.ng-touched:not(form) {
+  border-color: #e74c3c;
+}
+
+.category-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #555;
+  direction: rtl;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.category-toggle:hover {
+  border-color: #4a90e2;
+  background-color: #f5f9ff;
+}
+
+.toggle-arrow {
+  width: 16px;
+  height: 16px;
+  color: #aaa;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toggle-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* --- Category scrollable dropdown --- */
+.category-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.category-dropdown {
+  border: 1px solid #4a90e2;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.category-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+}
+
+.category-search .search-icon {
+  width: 16px;
+  height: 16px;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+.category-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.88rem;
+  background: transparent;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+}
+
+.category-list {
+  max-height: 200px;
+  overflow-y: auto;
+  direction: rtl;
+}
+
+.category-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.category-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category-list::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 4px;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+  border-bottom: 1px solid #f2f2f2;
+  transition: background-color 0.12s ease;
+  user-select: none;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-item:hover {
+  background-color: #f5f9ff;
+}
+
+.category-item:has(input:checked) {
+  background-color: #eef4ff;
+  color: #2a60b0;
+  font-weight: 600;
+}
+
+.category-item input[type='checkbox'] {
+  accent-color: #4a90e2;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* --- CV upload field --- */
+.cv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.cv-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 22px 16px;
+  border: 2px dashed #c8d8f0;
+  border-radius: 8px;
+  background-color: #f8fbff;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cv-upload-area:hover {
+  border-color: #4a90e2;
+  background-color: #eef4ff;
+}
+
+.cv-upload-area.has-file {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-style: solid;
+  border-color: #4a90e2;
+  background-color: #eef4ff;
+}
+
+.cv-upload-area svg {
+  width: 28px;
+  height: 28px;
+  color: #4a90e2;
+  flex-shrink: 0;
+}
+
+.cv-file-icon {
+  color: #4a90e2;
+}
+
+.cv-upload-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a90e2;
+}
+
+.cv-upload-hint {
+  font-size: 0.78rem;
+  color: #aaa;
+}
+
+.cv-file-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: right;
+}
+
+.cv-remove {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cv-remove:hover {
+  color: #e74c3c;
+  background-color: #fdecea;
+}
+
+/* --- Submit button --- */
+button[type='submit'] {
+  margin-top: 8px;
+  padding: 12px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button[type='submit']:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+button[type='submit']:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+

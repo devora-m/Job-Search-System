@@ -1,0 +1,78 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# ========================
+# Angular (Frontend)
+# ========================
+
+# Compiled output
+/jobJunior/dist/
+/jobJunior/tmp/
+/jobJunior/out-tsc/
+/jobJunior/bazel-out/
+/jobJunior/.angular/
+
+# Node modules and package manager logs
+/jobJunior/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing and coverage
+/jobJunior/coverage/
+/jobJunior/.nyc_output/
+
+# ========================
+# ASP.NET Core (Backend)
+# ========================
+
+/jobJuniorServer/bin/
+/jobJuniorServer/obj/
+/jobJuniorServer/*.user
+/jobJuniorServer/appsettings.Development.json
+
+# ========================
+# Environment & Secrets
+# ========================
+
+.env
+.env.*
+appsettings.Development.json
+
+# ========================
+# IDEs and editors
+# ========================
+
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# ========================
+# Miscellaneous
+# ========================
+
+.sass-cache/
+/connect.lock
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db

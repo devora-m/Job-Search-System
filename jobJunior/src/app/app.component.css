@@ -1,0 +1,43 @@
+/* ── Header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background-color: var(--primary-dark);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+.logo-link { display: flex; align-items: center; text-decoration: none; }
+
+.logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: rgba(255,255,255,0.08);
+  padding: 4px 8px;
+}
+
+/* ── Main ── */
+.site-main {
+  min-height: calc(100vh - 74px - 48px);
+}
+
+/* ── Footer ── */
+.site-footer {
+  background-color: var(--primary-dark);
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  padding: 14px 24px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}

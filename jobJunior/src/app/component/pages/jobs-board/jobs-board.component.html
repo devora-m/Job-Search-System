@@ -1,0 +1,17 @@
+<section class="board-page">
+  <header class="board-header">
+    <h1 class="board-title">לוח דרושים</h1>
+    <p class="board-subtitle">כל המשרות העדכניות במקום אחד</p>
+  </header>
+
+    <app-filters (search)="onSearch($event)"></app-filters>
+    <br><br><br>
+
+  <div class="board-container">
+    @for (job of jobs; track job.id) {
+      <app-job [jobData]="job"></app-job>
+    }
+  </div>
+
+
+</section>

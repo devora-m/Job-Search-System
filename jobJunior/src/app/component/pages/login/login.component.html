@@ -1,0 +1,16 @@
+<div class="logo-watermark"></div>
+<h1>login</h1>
+
+<form [formGroup]="login">
+  <label for="name">Name:</label>
+  <input id="name" formControlName="name">
+
+  <label for="email">Email:</label>
+  <input id="email" type="email" formControlName="email">
+
+  <label for="password">Password:</label>
+  <input id="password" type="password" formControlName="password">
+
+  <button type="submit" [disabled]="login.invalid" (click)="onSubmit()">Login</button>
+</form>
+
